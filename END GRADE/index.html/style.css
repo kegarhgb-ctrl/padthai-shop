@@ -1,0 +1,837 @@
+
+/* =========================
+   1. ตั้งค่าพื้นฐาน
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #073c42 0%,
+            #001c20 45%,
+            #000000 100%
+        );
+
+    background-attachment: fixed;
+}
+
+
+/* =========================
+   2. เมนูด้านบน
+========================= */
+
+.navbar {
+    width: 85%;
+    max-width: 1250px;
+    margin: auto;
+
+    padding: 25px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.menu a {
+    color: #aab9bb;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #00d9ff;
+}
+
+
+/* =========================
+   3. ปุ่มสมาชิก
+========================= */
+
+.account {
+    display: flex;
+    gap: 12px;
+}
+
+.account button {
+    padding: 13px 22px;
+    border-radius: 13px;
+
+    background: transparent;
+    color: white;
+
+    border: 1px solid #16434a;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.account button:hover {
+    border-color: #00d9ff;
+    box-shadow: 0 0 15px #00d9ff55;
+}
+
+.account .register {
+    background: #00c5ed;
+    border: none;
+    color: white;
+}
+
+.account .register:hover {
+    background: #00a9d0;
+}
+
+
+/* =========================
+   4. หน้าหลัก
+========================= */
+
+.hero {
+    text-align: center;
+    padding-top: 145px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 8vw, 110px);
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    margin-bottom: 35px;
+}
+
+.hero p {
+    color: #a6b5b7;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   5. ช่องค้นหา
+========================= */
+
+.search {
+    width: 560px;
+    max-width: 90%;
+
+    margin: auto;
+    padding: 8px;
+
+    display: flex;
+    align-items: center;
+
+    background: #101012;
+    border: 1px solid #29292d;
+    border-radius: 13px;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 13px;
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    color: white;
+    font-size: 14px;
+}
+
+.search input::placeholder {
+    color: #777;
+}
+
+.search button {
+    padding: 11px 18px;
+
+    background: #242428;
+    color: white;
+
+    border: 1px solid #333;
+    border-radius: 10px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search button:hover {
+    background: #00c5ed;
+}
+
+
+/* =========================
+   6. ปุ่มเลือกซื้อสินค้า
+========================= */
+
+.shop-button {
+    margin-top: 30px;
+
+    padding: 15px 35px;
+
+    background: #00c5ed;
+    color: white;
+
+    border: none;
+    border-radius: 13px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+
+    box-shadow: 0 0 20px #00c5ed33;
+}
+
+.shop-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #00c5ed88;
+}
+
+
+/* =========================
+   7. กล่องสถิติ
+========================= */
+
+.stats {
+    width: 85%;
+    max-width: 1250px;
+
+    margin: 145px auto 50px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 25px;
+
+    background: #06272c;
+    border: 1px solid #10434a;
+    border-radius: 18px;
+
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #00c5ed;
+    box-shadow: 0 0 20px #00c5ed22;
+}
+
+.stat-card h2 {
+    color: #00d9ff;
+    font-size: 32px;
+}
+
+.stat-card p {
+    color: #aab9bb;
+    margin-top: 10px;
+}
+
+
+/* =========================
+   8. สินค้า
+========================= */
+
+#products {
+    width: 85%;
+    max-width: 1250px;
+    margin: 70px auto;
+}
+
+#products h2 {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   9. ส่วนท้ายเว็บไซต์
+========================= */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #78898b;
+    border-top: 1px solid #153338;
+}
+
+
+/* =========================
+   10. รองรับมือถือ
+========================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        width: 92%;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .menu {
+        gap: 15px;
+    }
+
+    .account {
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding-top: 90px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .stats {
+        width: 92%;
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 90px;
+    }
+}
+
+@media (max-width: 420px) {
+    .menu {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .account button {
+        padding: 10px 14px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+}
+
+/* PRODUCT SECTION */
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: #08282d;
+    border: 1px solid #16434a;
+    border-radius: 18px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    border-color: #00c5ed;
+    box-shadow: 0 0 25px #00c5ed33;
+}
+
+.product-image {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #03191d;
+    border-radius: 12px;
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.product-card h3 {
+    margin-bottom: 12px;
+}
+
+.product-card p {
+    color: #9aafb2;
+    margin-bottom: 15px;
+}
+
+.product-card h4 {
+    color: #00d9ff;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.product-card button {
+    width: 100%;
+    background: #00c5ed;
+    color: white;
+    font-weight: bold;
+}
+
+.product-card button:hover {
+    background: #009fca;
+}
+
+@media (max-width: 768px) {
+    .product-list {
+        grid-template-columns: 1fr;
+    }
+}
+.product-card button {
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+/* REGISTER SYSTEM */
+
+.auth-section {
+    width: 100%;
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+
+    background: #08282d;
+    border: 1px solid #16434a;
+    border-radius: 20px;
+
+    box-shadow: 0 0 30px #00c5ed15;
+}
+
+.auth-card h2 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    text-align: center;
+    color: #9aafb2;
+    margin-bottom: 25px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+
+    background: #03191d;
+    border: 1px solid #16434a;
+    border-radius: 10px;
+
+    color: white;
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: #00c5ed;
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 15px;
+
+    background: #00c5ed;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#registerMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.profile-info {
+    margin: 25px 0;
+    padding: 20px;
+    background: #03191d;
+    border: 1px solid #16434a;
+    border-radius: 12px;
+}
+
+.profile-info h3 {
+    margin-bottom: 15px;
+    color: #00c5ed;
+}
+
+.profile-info p {
+    margin: 12px 0;
+    color: #ffffff;
+}
+
+.wallet-box {
+    margin: 20px 0;
+    padding: 25px;
+    background: linear-gradient(135deg, #063c45, #087c85);
+    border-radius: 15px;
+    text-align: center;
+}
+
+.wallet-box h3 {
+    color: white;
+}
+
+.wallet-box h2 {
+    margin: 15px 0;
+    color: #00e5ff;
+    font-size: 32px;
+}
+
+.wallet-box button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #00c5ed;
+    color: white;
+    cursor: pointer;
+}
+
+/* ===== KENZ STORE DARK GAMING THEME ===== */
+
+:root {
+    --bg: #090812;
+    --card: #151323;
+    --purple: #9b5cff;
+    --purple-light: #bd8cff;
+    --text: #f5f2ff;
+    --muted: #aaa4bd;
+}
+
+body {
+    background:
+        radial-gradient(circle at top left, #241044, transparent 40%),
+        radial-gradient(circle at bottom right, #171044, transparent 40%),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+h1, h2, h3, h4 {
+    color: var(--text);
+}
+
+p {
+    color: var(--muted);
+}
+
+.auth-card,
+.product-card,
+.wallet-box,
+.topup-history,
+.purchase-history {
+    background: rgba(25, 21, 43, 0.92);
+    border: 1px solid rgba(155, 92, 255, 0.25);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    padding: 22px;
+    transition: 0.3s ease;
+}
+
+.product-card:hover,
+.auth-card:hover {
+    border-color: var(--purple);
+    box-shadow: 0 0 22px rgba(155, 92, 255, 0.2);
+    transform: translateY(-4px);
+}
+
+button {
+    background: linear-gradient(135deg, #7938df, #a65cff);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #a65cff, #c18aff);
+    box-shadow: 0 0 18px rgba(155, 92, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+input,
+textarea,
+select {
+    background: #0e0c19;
+    color: white;
+    border: 1px solid #453267;
+    border-radius: 9px;
+    padding: 12px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--purple);
+    box-shadow: 0 0 10px rgba(155, 92, 255, 0.25);
+}
+
+#products {
+    padding: 30px 15px;
+}
+
+.product-list {
+    gap: 20px;
+}
+
+.product-image {
+    font-size: 45px;
+    text-align: center;
+    padding: 20px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #35284c;
+    margin: 18px 0;
+}
+
+a {
+    color: var(--purple-light);
+}
+
+/* ===== NEON PURPLE BUTTONS ===== */
+
+button,
+input[type="submit"],
+input[type="button"] {
+    background: linear-gradient(135deg, #7028df, #b04cff) !important;
+    color: #ffffff !important;
+    border: 1px solid #bd8cff !important;
+    border-radius: 12px !important;
+    padding: 12px 22px !important;
+    font-weight: bold !important;
+    box-shadow: 0 0 12px rgba(155, 92, 255, 0.25);
+    transition: all 0.25s ease !important;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background: linear-gradient(135deg, #9b4dff, #d18aff) !important;
+    box-shadow: 0 0 22px rgba(177, 92, 255, 0.65);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:disabled {
+    background: #454052 !important;
+    border-color: #625b70 !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* PAGE NAVIGATION */
+.page-section {
+    display: none;
+    animation: pageFade 0.3s ease;
+}
+
+.page-section.active {
+    display: block;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PAGE NAVIGATION */
+.page-section {
+    display: none;
+    min-height: 70vh;
+}
+
+.page-section.active {
+    display: block;
+}
+
+.auth-section {
+    min-height: 70vh;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 5%;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hero,
+.store-info,
+.shop-container {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.product-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.product-card {
+    width: 260px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+.auth-card input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 12px 0;
+}
+
+.auth-card button {
+    margin: 8px 4px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 40px;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .product-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* PADTHAI SHOP BANNER */
+.hero-banner {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 20px;
+    margin: 25px;
+    padding: 0;
+}
+
+.hero-banner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 3, 15, .88),
+        rgba(5, 3, 15, .35)
+    );
+}
+
+.hero-banner .hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 55px;
+    text-align: left;
+}
+
+.hero-banner h1 {
+    font-size: clamp(32px, 6vw, 58px);
+    color: white;
+    text-shadow: 0 0 20px #9b5cff;
+}
+
+.hero-banner h2 {
+    color: #bd8cff;
+}
+
+.hero-banner p {
+    color: #eee;
+}
+
+@media (max-width: 600px) {
+    .hero-banner {
+        min-height: 350px;
+        margin: 12px;
+    }
+
+    .hero-banner .hero-content {
+        padding: 25px;
+    }
+}
